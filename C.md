@@ -7,9 +7,6 @@ const char* makeSpecificator(double a) // где a вещественное чи
     char strNumDouble[40] = {};
     sprintf(strNumDouble, "%.9f", a); // преобразование вещественного числа в строку с точностью "%.9f"
                                       // - где 9 это количество знаков после запятой
-    #ifdef DEBUG
-        printf("strNumDouble %s\n", strNumDouble);
-    #endif // DEBUG
     int numPoint = 0;
     for (int i = 0; i < 30; i++)
     {
@@ -21,9 +18,6 @@ const char* makeSpecificator(double a) // где a вещественное чи
     }
 
     string strAfterProcessing = &strNumDouble[numPoint];
-    #ifdef DEBUG
-        cout << strAfterProcessing << endl;
-    #endif // DEBUG
     int razr = 0;
     for (int i = strAfterProcessing.size() - 1; i >=0 ; i--)
     {
@@ -35,10 +29,7 @@ const char* makeSpecificator(double a) // где a вещественное чи
     }
 
     strSpecificator = "%." + to_string(razr) + "f";
-    #ifdef DEBUG
-        cout << strSpecificator << endl;
-    #endif // DEBUG
-    
+        
     return strSpecificator.c_str();
 }
 ```
